@@ -1,0 +1,1152 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A generic Spark Python Data Source for pulling data out of any GET REST API — returning JSON, CSV, or XML — and into a DataFrame, batch or streaming.">
+      
+      
+      
+      
+        <link rel="prev" href="../options/errors/">
+      
+      
+        <link rel="next" href="../development/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Examples - spark-rest-api-reader</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#examples" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="spark-rest-api-reader" class="md-header__button md-logo" aria-label="spark-rest-api-reader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            spark-rest-api-reader
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Examples
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/liam-mcelhaney122/spark-rest-api-reader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liam-mcelhaney122/spark-rest-api-reader
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="spark-rest-api-reader" class="md-nav__button md-logo" aria-label="spark-rest-api-reader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    spark-rest-api-reader
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/liam-mcelhaney122/spark-rest-api-reader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liam-mcelhaney122/spark-rest-api-reader
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Options
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../options/request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request & auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../options/formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Response formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../options/schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../options/pagination/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagination & partitioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../options/streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../options/errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#batch_examplepy-batch-pull-into-delta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        batch_example.py — batch pull into Delta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auth_examplespy-every-auth-type-side-by-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        auth_examples.py — every auth type, side by side
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#streaming_examplepy-incremental-cursor-driven-streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        streaming_example.py — incremental cursor-driven streaming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to go next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#batch_examplepy-batch-pull-into-delta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        batch_example.py — batch pull into Delta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auth_examplespy-every-auth-type-side-by-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        auth_examples.py — every auth type, side by side
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#streaming_examplepy-incremental-cursor-driven-streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        streaming_example.py — incremental cursor-driven streaming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to go next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h1>
+<p>The repository ships three example scripts under <code>examples/</code>. Each is written
+as a Databricks notebook/job snippet — they assume <code>spark</code> and <code>dbutils</code> are
+already in scope — and each is meant to be read top to bottom, then copied
+from and adapted rather than run as-is. This page walks through what each one
+demonstrates.</p>
+<h2 id="batch_examplepy-batch-pull-into-delta"><code>batch_example.py</code> — batch pull into Delta<a class="headerlink" href="#batch_examplepy-batch-pull-into-delta" title="Permanent link">&para;</a></h2>
+<p>The main body of this script is the simplest possible production shape: a
+single explicit schema, bearer auth, page-number pagination, and an append
+into a Bronze Delta table.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">IntegerType</span><span class="p">,</span>
+    <span class="n">StringType</span><span class="p">,</span>
+    <span class="n">StructField</span><span class="p">,</span>
+    <span class="n">StructType</span><span class="p">,</span>
+    <span class="n">TimestampType</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">spark_rest_api_reader</span><span class="w"> </span><span class="kn">import</span> <span class="n">RestApiDataSource</span>
+
+<span class="n">spark</span><span class="o">.</span><span class="n">dataSource</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">RestApiDataSource</span><span class="p">)</span>
+
+<span class="n">api_token</span> <span class="o">=</span> <span class="n">dbutils</span><span class="o">.</span><span class="n">secrets</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"api-scope"</span><span class="p">,</span> <span class="s2">"api-token"</span><span class="p">)</span>
+
+<span class="n">ITEMS_SCHEMA</span> <span class="o">=</span> <span class="n">StructType</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">StructField</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="n">IntegerType</span><span class="p">()),</span>
+        <span class="n">StructField</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">StringType</span><span class="p">()),</span>
+        <span class="n">StructField</span><span class="p">(</span><span class="s2">"status"</span><span class="p">,</span> <span class="n">StringType</span><span class="p">()),</span>
+        <span class="n">StructField</span><span class="p">(</span><span class="s2">"updated_at"</span><span class="p">,</span> <span class="n">TimestampType</span><span class="p">()),</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">ITEMS_SCHEMA</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"bearer"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"token"</span><span class="p">,</span> <span class="n">api_token</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"pagination_type"</span><span class="p">,</span> <span class="s2">"page_number"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"page_param"</span><span class="p">,</span> <span class="s2">"page"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"page_size_param"</span><span class="p">,</span> <span class="s2">"page_size"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"page_size"</span><span class="p">,</span> <span class="s2">"200"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"timeout"</span><span class="p">,</span> <span class="s2">"30"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"max_retries"</span><span class="p">,</span> <span class="s2">"5"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+
+<span class="n">df</span><span class="o">.</span><span class="n">write</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"delta"</span><span class="p">)</span><span class="o">.</span><span class="n">mode</span><span class="p">(</span><span class="s2">"append"</span><span class="p">)</span><span class="o">.</span><span class="n">saveAsTable</span><span class="p">(</span><span class="s2">"main.bronze.items_raw"</span><span class="p">)</span>
+</code></pre></div>
+<p>Two things worth noticing before the alternatives below:</p>
+<ul>
+<li><code>api_token</code> is resolved from <code>dbutils.secrets.get(...)</code> <strong>on the driver</strong>,
+  then passed into <code>.option(...)</code> as a plain string. This is the only place a
+  secret lookup can happen — options are shipped to executors as part of the
+  reader, and <code>dbutils</code> isn't available on executors. See
+  <a href="../getting-started/">Getting started</a> and
+  <a href="../options/request/">Request &amp; auth</a> for more on this.</li>
+<li>The schema is a <code>StructType</code>, built with typed <code>StructField</code>s — not a DDL
+  string and not a JSON-blob column. Nested response data always follows the
+  same pattern; see <a href="../options/schema/">Schema</a>.</li>
+</ul>
+<p>The rest of the file is a series of commented-out alternative blocks, each a
+self-contained variant of the same read. They cover:</p>
+<p><strong>Auto page-range fan-out instead of in-partition pagination</strong> — replace
+<code>pagination_type</code> with <code>pages</code>, and Spark generates one partition per page
+number up front for maximum parallelism, instead of one partition paginating
+sequentially:</p>
+<div class="highlight"><pre><span></span><code><span class="n">df</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">ITEMS_SCHEMA</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"bearer"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"token"</span><span class="p">,</span> <span class="n">api_token</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"pages"</span><span class="p">,</span> <span class="s2">"20"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><strong>Explicit partitioning by param overrides</strong> — one partition per region,
+each fully paginated on its own via <code>cursor</code> pagination, combined with
+<code>oauth2_client_credentials</code> auth:</p>
+<div class="highlight"><pre><span></span><code><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"pagination_type"</span><span class="p">,</span> <span class="s2">"cursor"</span><span class="p">)</span>
+<span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"next_cursor_path"</span><span class="p">,</span> <span class="s2">"meta.next_cursor"</span><span class="p">)</span>
+<span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"partitions"</span><span class="p">,</span> <span class="s1">'[{"region": "us"}, {"region": "eu"}, {"region": "apac"}]'</span><span class="p">)</span>
+</code></pre></div>
+<p>This is the example that shows partitioning and pagination composing: each
+of the three region partitions walks all of its own pages independently. See
+<a href="../options/pagination/">Pagination &amp; partitioning</a> for the general rule.</p>
+<p><strong>Offset/limit pagination</strong> (skip/take style APIs), paired with <code>api_key</code>
+auth:</p>
+<div class="highlight"><pre><span></span><code><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"pagination_type"</span><span class="p">,</span> <span class="s2">"offset_limit"</span><span class="p">)</span>
+<span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"offset_param"</span><span class="p">,</span> <span class="s2">"skip"</span><span class="p">)</span>
+<span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"limit_param"</span><span class="p">,</span> <span class="s2">"take"</span><span class="p">)</span>
+<span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"limit"</span><span class="p">,</span> <span class="s2">"500"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>RFC 5988 <code>Link</code> header pagination</strong> (GitHub/Stripe-style) — no extra
+options beyond the type itself; the reader follows <code>rel="next"</code> until the
+header is absent:</p>
+<div class="highlight"><pre><span></span><code><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"pagination_type"</span><span class="p">,</span> <span class="s2">"link_header"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Custom envelope shape with <code>records_path</code> and <code>flatten</code></strong> — for a response
+like <code>{"envelope": {"payload": [{"id": 1, "address": {"city": "NYC"}}, ...]}}</code>,
+this shows <code>records_path</code> pointing at the nested list, and <code>flatten</code>
+promoting <code>address.city</code> into its own dotted top-level column instead of a
+nested struct. See <a href="../options/formats/">Response formats</a>.</p>
+<p><strong>Schema drift handling</strong> — adding a <code>rescued_data_column</code> to the schema so
+that any top-level keys the API returns outside the declared schema are
+captured as a JSON string instead of silently dropped, with a commented-out
+<code>fail_on_new_fields</code> as the alternative that raises immediately instead. See
+<a href="../options/schema/">Schema</a>.</p>
+<p><strong>Passing the schema through the <code>schema</code> option</strong> instead of <code>.schema(...)</code>,
+serialized with <code>ITEMS_SCHEMA.json()</code> — Spark's own JSON schema
+representation:</p>
+<div class="highlight"><pre><span></span><code><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"schema"</span><span class="p">,</span> <span class="n">ITEMS_SCHEMA</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
+</code></pre></div>
+<p><strong><code>infer_schema</code> with <code>schema_hints</code></strong> — no schema on hand at all, sampling
+the first page and inferring one, with <code>schema_hints</code> overriding individual
+inferred types (including a dotted path into a nested field) and a
+commented-out <code>infer_column_types=false</code> for the conservative
+every-leaf-a-string mode:</p>
+<div class="highlight"><pre><span></span><code><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"infer_schema"</span><span class="p">,</span> <span class="s2">"true"</span><span class="p">)</span>
+<span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"schema_hints"</span><span class="p">,</span> <span class="s2">"updated_at timestamp, user.dob date"</span><span class="p">)</span>
+<span class="c1"># .option("infer_column_types", "false")</span>
+</code></pre></div>
+<p><strong>Non-JSON response formats</strong> — a <code>csv</code> read (header row required, typed via
+<code>infer_schema</code>) and an <code>xml</code> read (<code>records_path</code> pointing at the repeated
+element, <code>items.item</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="n">df_csv</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/report.csv"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"response_format"</span><span class="p">,</span> <span class="s2">"csv"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"infer_schema"</span><span class="p">,</span> <span class="s2">"true"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+
+<span class="n">df_xml</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items.xml"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"response_format"</span><span class="p">,</span> <span class="s2">"xml"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"records_path"</span><span class="p">,</span> <span class="s2">"items.item"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"infer_schema"</span><span class="p">,</span> <span class="s2">"true"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>The file closes by pointing at <code>auth_examples.py</code> for every <code>auth_type</code> side
+by side.</p>
+<h2 id="auth_examplespy-every-auth-type-side-by-side"><code>auth_examples.py</code> — every auth type, side by side<a class="headerlink" href="#auth_examplespy-every-auth-type-side-by-side" title="Permanent link">&para;</a></h2>
+<p>This file has no single "main" read — it's a sequence of independent,
+copy-pasteable blocks, one per <code>auth_type</code>, sharing the same small
+<code>ITEMS_SCHEMA</code>. Every secret is resolved via <code>dbutils.secrets.get(...)</code> on
+the driver before it touches an <code>.option(...)</code> call, exactly as in
+<code>batch_example.py</code>.</p>
+<p><strong><code>none</code></strong> — no auth at all:</p>
+<div class="highlight"><pre><span></span><code><span class="n">df_none</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">ITEMS_SCHEMA</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/public-items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><strong><code>basic</code></strong> — HTTP Basic auth with <code>username</code>/<code>password</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">df_basic</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">ITEMS_SCHEMA</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"basic"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"username"</span><span class="p">,</span> <span class="n">username</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"password"</span><span class="p">,</span> <span class="n">password</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><strong><code>bearer</code></strong> — a static bearer token via <code>token</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">df_bearer</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">ITEMS_SCHEMA</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"bearer"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"token"</span><span class="p">,</span> <span class="n">token</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><strong><code>api_key</code> as a header</strong> (the default <code>api_key_location</code>) — <code>api_key_value</code>
+plus a custom header name via <code>api_key_name</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">df_api_key_header</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">ITEMS_SCHEMA</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"api_key_value"</span><span class="p">,</span> <span class="n">api_key</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"api_key_name"</span><span class="p">,</span> <span class="s2">"X-Api-Key"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><strong><code>api_key</code> as a query param</strong> — same auth type, <code>api_key_location</code> switched
+to <code>query</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">df_api_key_query</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">ITEMS_SCHEMA</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"api_key_value"</span><span class="p">,</span> <span class="n">api_key</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"api_key_name"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"api_key_location"</span><span class="p">,</span> <span class="s2">"query"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><strong><code>header</code></strong> — the escape hatch for custom/non-standard schemes: an
+<code>auth_headers</code> JSON object merged into every request verbatim, useful for a
+vendor-specific signing header or several headers required together:</p>
+<div class="highlight"><pre><span></span><code><span class="n">df_custom_header</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">ITEMS_SCHEMA</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"header"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_headers"</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="se">{{</span><span class="s1">"X-Signing-Key": "</span><span class="si">{</span><span class="n">signing_key</span><span class="si">}</span><span class="s1">", "X-Client-Id": "acme-corp"</span><span class="se">}}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><strong><code>oauth2_client_credentials</code></strong> — the RFC 6749 client_credentials grant, with
+an optional <code>oauth_scope</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">df_oauth2</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">ITEMS_SCHEMA</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"oauth2_client_credentials"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"oauth_token_url"</span><span class="p">,</span> <span class="s2">"https://auth.example.com/oauth/token"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"oauth_client_id"</span><span class="p">,</span> <span class="n">client_id</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"oauth_client_secret"</span><span class="p">,</span> <span class="n">client_secret</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"oauth_scope"</span><span class="p">,</span> <span class="s2">"items.read"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>The token is fetched lazily per executor process and cached until about 30
+seconds before expiry, then refreshed automatically — no manual refresh
+logic needed. A trailing comment notes <code>oauth_client_auth_mode="body"</code> for
+auth servers that expect <code>client_id</code>/<code>client_secret</code> in the token request
+body instead of HTTP Basic auth on the token endpoint (the default is
+<code>basic</code>). Full option details are in <a href="../options/request/">Request &amp; auth</a>.</p>
+<h2 id="streaming_examplepy-incremental-cursor-driven-streaming"><code>streaming_example.py</code> — incremental cursor-driven streaming<a class="headerlink" href="#streaming_examplepy-incremental-cursor-driven-streaming" title="Permanent link">&para;</a></h2>
+<p>The main body streams from a <code>readStream</code> source using <code>api_key</code> auth,
+<code>page_number</code> pagination, and a <code>stream_cursor_field</code> of <code>updated_at</code>, then
+writes to a Delta table on a 5-minute micro-batch trigger:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">IntegerType</span><span class="p">,</span>
+    <span class="n">StringType</span><span class="p">,</span>
+    <span class="n">StructField</span><span class="p">,</span>
+    <span class="n">StructType</span><span class="p">,</span>
+    <span class="n">TimestampType</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">spark_rest_api_reader</span><span class="w"> </span><span class="kn">import</span> <span class="n">RestApiDataSource</span>
+
+<span class="n">spark</span><span class="o">.</span><span class="n">dataSource</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">RestApiDataSource</span><span class="p">)</span>
+
+<span class="n">ITEMS_SCHEMA</span> <span class="o">=</span> <span class="n">StructType</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="n">StructField</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="n">IntegerType</span><span class="p">()),</span>
+        <span class="n">StructField</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">StringType</span><span class="p">()),</span>
+        <span class="n">StructField</span><span class="p">(</span><span class="s2">"status"</span><span class="p">,</span> <span class="n">StringType</span><span class="p">()),</span>
+        <span class="n">StructField</span><span class="p">(</span><span class="s2">"updated_at"</span><span class="p">,</span> <span class="n">TimestampType</span><span class="p">()),</span>
+    <span class="p">]</span>
+<span class="p">)</span>
+
+<span class="n">api_key</span> <span class="o">=</span> <span class="n">dbutils</span><span class="o">.</span><span class="n">secrets</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"api-scope"</span><span class="p">,</span> <span class="s2">"api-key"</span><span class="p">)</span>
+
+<span class="n">stream_df</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">readStream</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">ITEMS_SCHEMA</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"api_key_value"</span><span class="p">,</span> <span class="n">api_key</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"api_key_name"</span><span class="p">,</span> <span class="s2">"X-Api-Key"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"pagination_type"</span><span class="p">,</span> <span class="s2">"page_number"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"stream_cursor_field"</span><span class="p">,</span> <span class="s2">"updated_at"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"stream_cursor_param"</span><span class="p">,</span> <span class="s2">"updated_since"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"stream_initial_value"</span><span class="p">,</span> <span class="s2">"1970-01-01T00:00:00Z"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+
+<span class="p">(</span>
+    <span class="n">stream_df</span><span class="o">.</span><span class="n">writeStream</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"delta"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"checkpointLocation"</span><span class="p">,</span> <span class="s2">"/Volumes/main/bronze/_checkpoints/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">trigger</span><span class="p">(</span><span class="n">processingTime</span><span class="o">=</span><span class="s2">"5 minutes"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">toTable</span><span class="p">(</span><span class="s2">"main.bronze.items_raw"</span><span class="p">)</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Each micro-batch pulls everything with <code>updated_at</code> greater than the last
+seen value, using whichever <code>pagination_type</code> is configured, and Spark
+handles checkpointing between batches. Full mechanics — including the
+pyspark &gt;= 4.2 requirement for restart/checkpoint safety — are in
+<a href="../options/streaming/">Streaming</a>.</p>
+<p>Two commented-out alternatives follow the main example:</p>
+<p><strong>A numeric, non-zero-padded cursor</strong> — e.g. an auto-increment row id. The
+default cursor comparison is lexicographic (a string comparison), which is
+correct for ISO-8601 timestamps and zero-padded ids but wrong for raw numbers
+once they cross a digit-count boundary (<code>"9" &gt; "10"</code> as strings). Setting
+<code>stream_cursor_is_numeric</code> fixes the comparison; it does not change how the
+cursor value itself is sent upstream:</p>
+<div class="highlight"><pre><span></span><code><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"stream_cursor_field"</span><span class="p">,</span> <span class="s2">"row_id"</span><span class="p">)</span>
+<span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"stream_cursor_param"</span><span class="p">,</span> <span class="s2">"since_id"</span><span class="p">)</span>
+<span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"stream_initial_value"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span>
+<span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"stream_cursor_is_numeric"</span><span class="p">,</span> <span class="s2">"true"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>A nested cursor field</strong> — for a response like
+<code>{"id": 1, "meta": {"updated_at": "..."}}</code>, <code>stream_cursor_field</code> supports the
+same dot-path syntax as <code>records_path</code>/<code>next_cursor_path</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"stream_cursor_field"</span><span class="p">,</span> <span class="s2">"meta.updated_at"</span><span class="p">)</span>
+<span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"stream_cursor_param"</span><span class="p">,</span> <span class="s2">"updated_since"</span><span class="p">)</span>
+<span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"stream_initial_value"</span><span class="p">,</span> <span class="s2">"1970-01-01T00:00:00Z"</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="where-to-go-next">Where to go next<a class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../getting-started/">Getting started</a> for the quick-start walkthrough and
+  secrets handling.</li>
+<li><a href="../options/request/">Request &amp; auth</a>, <a href="../options/formats/">Response formats</a>,
+  <a href="../options/schema/">Schema</a>, <a href="../options/pagination/">Pagination &amp; partitioning</a>,
+  <a href="../options/streaming/">Streaming</a>, and <a href="../options/errors/">Error handling</a>
+  for the full option reference behind everything shown above.</li>
+<li><a href="../development/">Development</a> for running the test suite locally.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

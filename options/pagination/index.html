@@ -1,0 +1,1391 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A generic Spark Python Data Source for pulling data out of any GET REST API — returning JSON, CSV, or XML — and into a DataFrame, batch or streaming.">
+      
+      
+      
+      
+        <link rel="prev" href="../schema/">
+      
+      
+        <link rel="next" href="../streaming/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Pagination & partitioning - spark-rest-api-reader</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pagination-and-partitioning" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="spark-rest-api-reader" class="md-header__button md-logo" aria-label="spark-rest-api-reader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            spark-rest-api-reader
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Pagination & partitioning
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/liam-mcelhaney122/spark-rest-api-reader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liam-mcelhaney122/spark-rest-api-reader
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="spark-rest-api-reader" class="md-nav__button md-logo" aria-label="spark-rest-api-reader" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    spark-rest-api-reader
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/liam-mcelhaney122/spark-rest-api-reader" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liam-mcelhaney122/spark-rest-api-reader
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Options
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../request/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request & auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Response formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagination & partitioning
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pagination & partitioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pagination-pagination_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pagination (pagination_type)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pagination (pagination_type)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#none" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        none
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#page_number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        page_number
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#offset_limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        offset_limit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cursor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cursor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link_header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        link_header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#safety-valve-max_pages_per_partition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Safety valve: max_pages_per_partition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partitioning-how-the-pull-fans-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partitioning — how the pull fans out
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Partitioning — how the pull fans out">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#partitions-explicit-per-partition-query-params-or-urls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        partitions: explicit, per-partition query params (or URLs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pages-auto-fan-out-across-page-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pages: auto fan-out across page numbers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neither-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neither set
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#putting-it-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Putting it together
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pagination-pagination_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pagination (pagination_type)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pagination (pagination_type)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#none" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        none
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#page_number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        page_number
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#offset_limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        offset_limit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cursor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cursor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link_header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        link_header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#safety-valve-max_pages_per_partition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Safety valve: max_pages_per_partition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partitioning-how-the-pull-fans-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partitioning — how the pull fans out
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Partitioning — how the pull fans out">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#partitions-explicit-per-partition-query-params-or-urls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        partitions: explicit, per-partition query params (or URLs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pages-auto-fan-out-across-page-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pages: auto fan-out across page numbers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neither-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Neither set
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#putting-it-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Putting it together
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="pagination-and-partitioning">Pagination and partitioning<a class="headerlink" href="#pagination-and-partitioning" title="Permanent link">&para;</a></h1>
+<p><code>spark-rest-api-reader</code> separates two independent concerns:</p>
+<ul>
+<li><strong>Pagination</strong> (<code>pagination_type</code>) — how a <em>single partition</em> walks through
+  multiple pages of results until the API says "no more."</li>
+<li><strong>Partitioning</strong> (<code>partitions</code> / <code>pages</code>) — how the overall pull is split
+  into independent units of work that Spark can fan out across executors.</li>
+</ul>
+<p>You can combine them: partition by region and have each region's partition
+separately paginate through everything on its own, or auto-generate one
+partition per page number for maximum parallelism when the API doesn't need
+per-partition pagination at all. This page covers both, and how they compose.</p>
+<p>For the record-list/format side of things (<code>records_path</code>, <code>response_format</code>)
+that pagination stop conditions read from, see
+<a href="../formats/">Response formats and records</a>.</p>
+<h2 id="pagination-pagination_type">Pagination (<code>pagination_type</code>)<a class="headerlink" href="#pagination-pagination_type" title="Permanent link">&para;</a></h2>
+<p>Pagination happens <em>within</em> one partition: a partition keeps requesting the
+next page until its stop condition is met, or until
+<code>max_pages_per_partition</code> is hit.</p>
+<table>
+<thead>
+<tr>
+<th><code>pagination_type</code></th>
+<th>Extra options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>none</code> (default)</td>
+<td>One request per partition.</td>
+</tr>
+<tr>
+<td><code>page_number</code></td>
+<td><code>page_param</code> (default <code>page</code>), <code>start_page</code> (default <code>1</code>), <code>page_size_param</code>, <code>page_size</code></td>
+</tr>
+<tr>
+<td><code>offset_limit</code></td>
+<td><code>offset_param</code> (default <code>offset</code>), <code>limit_param</code> (default <code>limit</code>), <code>limit</code> (default <code>100</code>), <code>start_offset</code> (default <code>0</code>)</td>
+</tr>
+<tr>
+<td><code>cursor</code></td>
+<td><code>cursor_param</code> (default <code>cursor</code>), <code>next_cursor_path</code> (<strong>required</strong>)</td>
+</tr>
+<tr>
+<td><code>link_header</code></td>
+<td>— (follows the <code>Link</code> response header)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="none"><code>none</code><a class="headerlink" href="#none" title="Permanent link">&para;</a></h3>
+<p>The default. One request is made per partition and the result is used as-is
+— no follow-up pages. Useful for endpoints that already return everything in
+a single response, or as the base case when you're relying on <code>pages</code> (see
+<a href="#partitioning-how-the-pull-fans-out">Partitioning</a> below) to fan out across
+pages instead.</p>
+<h3 id="page_number"><code>page_number</code><a class="headerlink" href="#page_number" title="Permanent link">&para;</a></h3>
+<p>Increments a page-number query parameter on each request.</p>
+<div class="highlight"><pre><span></span><code><span class="n">df</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">items_schema</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"bearer"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"token"</span><span class="p">,</span> <span class="n">api_token</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"pagination_type"</span><span class="p">,</span> <span class="s2">"page_number"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"page_param"</span><span class="p">,</span> <span class="s2">"page"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"page_size_param"</span><span class="p">,</span> <span class="s2">"page_size"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"page_size"</span><span class="p">,</span> <span class="s2">"200"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>page_param</code></td>
+<td><code>page</code></td>
+<td>Query param carrying the page number.</td>
+</tr>
+<tr>
+<td><code>start_page</code></td>
+<td><code>1</code></td>
+<td>First page number requested.</td>
+</tr>
+<tr>
+<td><code>page_size_param</code></td>
+<td>—</td>
+<td>Query param carrying the page size, if the API accepts one.</td>
+</tr>
+<tr>
+<td><code>page_size</code></td>
+<td>—</td>
+<td>Value sent for <code>page_size_param</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stop condition:</strong> pagination stops when a page comes back empty, checked
+via <a href="../formats/"><code>records_path</code></a> the same way records are actually
+extracted — so a custom envelope's emptiness is read correctly, not just the
+top-level body or common wrapper keys. It also stops on a non-JSON response
+body (e.g. a <code>204</code> on the true last page) rather than continuing to
+increment the page number forever.</p>
+<h3 id="offset_limit"><code>offset_limit</code><a class="headerlink" href="#offset_limit" title="Permanent link">&para;</a></h3>
+<p>Increments an offset query parameter by a fixed page size on each request.</p>
+<div class="highlight"><pre><span></span><code><span class="n">df</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">items_schema</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"api_key"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"api_key_value"</span><span class="p">,</span> <span class="n">api_key</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"pagination_type"</span><span class="p">,</span> <span class="s2">"offset_limit"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"offset_param"</span><span class="p">,</span> <span class="s2">"skip"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"limit_param"</span><span class="p">,</span> <span class="s2">"take"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"limit"</span><span class="p">,</span> <span class="s2">"500"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>offset_param</code></td>
+<td><code>offset</code></td>
+<td>Query param carrying the offset.</td>
+</tr>
+<tr>
+<td><code>limit_param</code></td>
+<td><code>limit</code></td>
+<td>Query param carrying the page size.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td><code>100</code></td>
+<td>Page size requested (and used to detect the last page).</td>
+</tr>
+<tr>
+<td><code>start_offset</code></td>
+<td><code>0</code></td>
+<td>First offset requested.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stop condition:</strong> pagination stops when a page returns fewer records than
+<code>limit</code>, again counted via <code>records_path</code>.</p>
+<h3 id="cursor"><code>cursor</code><a class="headerlink" href="#cursor" title="Permanent link">&para;</a></h3>
+<p>Follows a next-cursor value returned inside the response body — the common
+pattern for APIs that don't support arbitrary offsets (e.g. keyset
+pagination).</p>
+<div class="highlight"><pre><span></span><code><span class="n">df</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">items_schema</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"oauth2_client_credentials"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"oauth_token_url"</span><span class="p">,</span> <span class="s2">"https://auth.example.com/oauth/token"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"oauth_client_id"</span><span class="p">,</span> <span class="n">client_id</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"oauth_client_secret"</span><span class="p">,</span> <span class="n">client_secret</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"pagination_type"</span><span class="p">,</span> <span class="s2">"cursor"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"next_cursor_path"</span><span class="p">,</span> <span class="s2">"meta.next_cursor"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cursor_param</code></td>
+<td><code>cursor</code></td>
+<td>Query param the next-cursor value is sent back as.</td>
+</tr>
+<tr>
+<td><code>next_cursor_path</code></td>
+<td>—</td>
+<td><strong>Required.</strong> Dot path to the next-cursor value in the parsed response body (JSON/XML only).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stop condition:</strong> pagination stops only when <code>next_cursor_path</code> resolves to
+<code>null</code> or <code>""</code>. A falsy-but-real value like <code>0</code> or <code>false</code> is a legitimate
+cursor and does <strong>not</strong> stop pagination — only a genuinely absent value does.</p>
+<p>Not available with <code>response_format=csv</code> (there's no envelope to read a
+next-cursor from) — see <a href="../formats/">Response formats</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Batch cursor pagination vs. streaming</p>
+<p>This is page-by-page pagination <em>within one batch read</em> — not the same
+thing as the incremental, cursor-driven streaming source. See
+<a href="../streaming/">Streaming</a> for the <code>readStream</code> variant, which tracks a
+high-water-mark field across micro-batches instead.</p>
+</div>
+<h3 id="link_header"><code>link_header</code><a class="headerlink" href="#link_header" title="Permanent link">&para;</a></h3>
+<p>Follows the standard <code>Link: &lt;url&gt;; rel="next"</code> response header, exactly as
+returned by the API — no query-param bookkeeping needed on your end.</p>
+<div class="highlight"><pre><span></span><code><span class="n">df</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">items_schema</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"bearer"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"token"</span><span class="p">,</span> <span class="n">api_token</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"pagination_type"</span><span class="p">,</span> <span class="s2">"link_header"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><strong>Stop condition:</strong> pagination stops when the <code>Link</code> header with <code>rel="next"</code>
+is absent from the response.</p>
+<h3 id="safety-valve-max_pages_per_partition">Safety valve: <code>max_pages_per_partition</code><a class="headerlink" href="#safety-valve-max_pages_per_partition" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max_pages_per_partition</code></td>
+<td><code>10000</code></td>
+<td>Hard cap on pages fetched by a single partition, regardless of <code>pagination_type</code> — a safety valve against runaway pagination loops (e.g. a misbehaving API that never signals "no more").</td>
+</tr>
+</tbody>
+</table>
+<h2 id="partitioning-how-the-pull-fans-out">Partitioning — how the pull fans out<a class="headerlink" href="#partitioning-how-the-pull-fans-out" title="Permanent link">&para;</a></h2>
+<p>Partitioning decides how many independent units of work Spark creates, each
+of which runs the configured <code>pagination_type</code> on its own.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>partitions</code></td>
+<td>JSON array of objects; one partition per object, each merged into that partition's query params. A <code>_url</code> key inside an object overrides the base URL entirely (e.g. per-resource-id endpoints). Each partition still runs the configured <code>pagination_type</code> to walk all of its own pages. Every entry must be a JSON object — a non-object entry raises a <code>ConfigError</code> naming the offending index.</td>
+</tr>
+<tr>
+<td><code>pages</code></td>
+<td>Integer — auto-generates one partition per page number (<code>1..pages</code>, using <code>page_param</code>), for maximum parallelism against APIs where pages can be fetched independently. Mutually exclusive with in-partition pagination (each partition fetches exactly its one page).</td>
+</tr>
+<tr>
+<td><em>(neither set)</em></td>
+<td>Single partition; <code>pagination_type</code> walks all pages sequentially.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="partitions-explicit-per-partition-query-params-or-urls"><code>partitions</code>: explicit, per-partition query params (or URLs)<a class="headerlink" href="#partitions-explicit-per-partition-query-params-or-urls" title="Permanent link">&para;</a></h3>
+<p>Each object in the <code>partitions</code> array becomes one Spark partition. Its keys
+are merged into that partition's query parameters — handy for splitting a
+pull by region, tenant, category, or any other dimension the API filters on.</p>
+<div class="highlight"><pre><span></span><code><span class="n">df</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">items_schema</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"bearer"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"token"</span><span class="p">,</span> <span class="n">api_token</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"pagination_type"</span><span class="p">,</span> <span class="s2">"cursor"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"next_cursor_path"</span><span class="p">,</span> <span class="s2">"meta.next_cursor"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span>
+        <span class="s2">"partitions"</span><span class="p">,</span>
+        <span class="s1">'[{"region": "us"}, {"region": "eu"}, {"region": "apac"}]'</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Here, each of the three partitions (<code>us</code>, <code>eu</code>, <code>apac</code>) independently walks
+its own cursor chain to completion — pagination and partitioning composing
+cleanly: partitioning decides <em>what</em> each unit of work covers, pagination
+decides <em>how</em> each unit walks through its own pages.</p>
+<p><strong><code>_url</code> override:</strong> an object can include a <code>_url</code> key to override the base
+<code>url</code> entirely for that partition, instead of (or in addition to) merging
+query params — useful for APIs where each partition corresponds to a
+different resource path rather than a query-string filter, e.g.
+<code>[{"_url": "https://api.example.com/v1/regions/us/items"}, {"_url": "https://api.example.com/v1/regions/eu/items"}]</code>.</p>
+<p>Every entry in the array must be a JSON object; a non-object entry raises a
+<code>ConfigError</code> naming the offending index.</p>
+<h3 id="pages-auto-fan-out-across-page-numbers"><code>pages</code>: auto fan-out across page numbers<a class="headerlink" href="#pages-auto-fan-out-across-page-numbers" title="Permanent link">&para;</a></h3>
+<p>Instead of one partition paginating sequentially through many pages, <code>pages</code>
+auto-generates one partition <em>per page number</em>, from <code>1</code> to the given count,
+each requesting its single page via <code>page_param</code>. This is the way to get
+maximum parallelism against APIs that support arbitrary page numbers and
+don't need per-partition, in-order pagination at all.</p>
+<div class="highlight"><pre><span></span><code><span class="n">df</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"rest_api"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">items_schema</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"https://api.example.com/v1/items"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"auth_type"</span><span class="p">,</span> <span class="s2">"bearer"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"token"</span><span class="p">,</span> <span class="n">api_token</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"pages"</span><span class="p">,</span> <span class="s2">"20"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">load</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div>
+<p><code>pages</code> is mutually exclusive with in-partition pagination: each generated
+partition fetches exactly its one page, so <code>pagination_type</code> is not walking
+multiple pages within any single partition here — the fan-out itself <em>is</em>
+the pagination.</p>
+<h3 id="neither-set">Neither set<a class="headerlink" href="#neither-set" title="Permanent link">&para;</a></h3>
+<p>If neither <code>partitions</code> nor <code>pages</code> is set, the read runs as a single
+partition, and <code>pagination_type</code> walks all pages sequentially within it.
+This is the simplest configuration and a reasonable default until an API's
+volume or shape calls for explicit fan-out.</p>
+<h2 id="putting-it-together">Putting it together<a class="headerlink" href="#putting-it-together" title="Permanent link">&para;</a></h2>
+<p>A useful way to think about the four combinations:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>pagination_type = none</code></th>
+<th><code>pagination_type</code> set (page_number/offset_limit/cursor/link_header)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>no <code>partitions</code>/<code>pages</code></strong></td>
+<td>One request, total.</td>
+<td>One partition, sequentially walking every page.</td>
+</tr>
+<tr>
+<td><strong><code>partitions</code> set</strong></td>
+<td>One request per partition entry.</td>
+<td>Each partition entry walks all of <em>its own</em> pages independently.</td>
+</tr>
+<tr>
+<td><strong><code>pages</code> set</strong></td>
+<td><em>(not applicable — <code>pages</code> generates the requests)</em></td>
+<td>One partition per page number, no further pagination within each.</td>
+</tr>
+</tbody>
+</table>
+<p>See also:</p>
+<ul>
+<li><a href="../formats/">Response formats and records</a> for how <code>records_path</code> (which
+  pagination stop conditions read from) locates the record list.</li>
+<li><a href="../schema/">Schema and type inference</a> for how the schema is resolved once,
+  up front, regardless of how many pages or partitions follow.</li>
+<li><a href="../streaming/">Streaming</a> for the cursor-driven incremental reader, which
+  applies <code>pagination_type</code> per micro-batch within a single partition rather
+  than fanning out via <code>partitions</code>/<code>pages</code>.</li>
+<li><a href="../../examples/">Examples</a> for the full annotated <code>batch_example.py</code> tour
+  covering every pagination style and both fan-out modes.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
