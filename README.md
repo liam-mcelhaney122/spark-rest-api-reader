@@ -10,20 +10,11 @@
 A generic Spark [Python Data Source](https://spark.apache.org/docs/latest/api/python/tutorial/sql/python_data_source.html)
 for pulling data out of any **GET** REST API — returning JSON, CSV, or XML —
 and into a DataFrame, batch or streaming, without writing a bespoke connector
-for every API.
+for every API. Extends the Databricks/Spark spark.read with a REST connector method.
 
 Requires **Spark 4.0+ / Databricks Runtime 15.4+** (the Python Data Source
 API). Not tied to Databricks otherwise — it works with any Spark 4.0+ cluster.
 
-## Why
-
-Every project ends up writing the same HTTP-get + pagination + retry +
-auth-header boilerplate to land a REST API into Bronze. This wraps that
-boilerplate once, behind Spark options, so pulling a new API is a matter of
-configuring `auth_type`/`pagination_type`, not writing new Python.
-
-Built on [`httpx`](https://www.python-httpx.org/) for the HTTP client and
-[`tenacity`](https://tenacity.readthedocs.io/) for retry/backoff.
 
 ## Install
 
