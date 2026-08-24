@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a new option, auth type, pagination style, or other improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: >
+        Describe the API or use case that the library can't handle today —
+        ideally with an example request/response shape.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What would the option(s) look like, and how should they behave?
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround
+      description: How are you handling this today, if at all?

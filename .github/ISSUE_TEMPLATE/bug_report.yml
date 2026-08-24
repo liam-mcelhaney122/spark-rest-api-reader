@@ -1,0 +1,35 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Reader configuration
+      description: >
+        The full `spark.read.format("rest_api")...` (or readStream) call,
+        with secrets redacted.
+      render: python
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: spark-rest-api-reader, pyspark, and Python versions (plus DBR version if on Databricks)
+      placeholder: "spark-rest-api-reader 0.3.0, pyspark 4.2.0, Python 3.12, DBR 17.x"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output
+      description: The complete traceback / error output, if any.
+      render: text
